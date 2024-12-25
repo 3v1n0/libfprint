@@ -202,7 +202,6 @@ drivers_sources += configure_file(input: 'empty_file',
         'echo',
         '\n'.join(drivers_type_list + [] + drivers_type_func)
     ])
-
 deps = [
     enums_dep,
     gio_dep,
@@ -252,7 +251,7 @@ libfprint_drivers = static_library('fprint-drivers',
     install: false)
 
 mapfile = files('libfprint.ver')
-vflag = '-Wl,--version-script,@0@/@1@'.format(meson.source_root(), mapfile[0])
+vflag = '-Wl,--version-script=' + meson.source_root() + '/' + mapfile[0]
 
 libfprint = library(versioned_libname.split('lib')[1],
     sources: [
