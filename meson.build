@@ -111,6 +111,7 @@ default_drivers = [
     'upektc',
     'upeksonly',
     'upekts',
+    'validity_0088',
 ]
 
 all_drivers = default_drivers + virtual_drivers
@@ -145,6 +146,12 @@ foreach driver: drivers
         endif
 
         libfprint_conf.set10('HAVE_PIXMAN', true)
+    endif
+    if driver == 'validity_0088'
+        openssl_dep = dependency('openssl', required: false)
+        if not openssl_dep.found()
+            error('OpenSSL is required for the Validity 0088 driver')
+        endif
     endif
     if driver == 'vfs0090'
         nss_dep = dependency('nss', required: false)

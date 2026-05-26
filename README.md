@@ -1,5 +1,7 @@
-## Validity Sensor `138a:0090` and `138a:0097` libfprint driver
-#### A linux driver for 2016 ThinkPad's fingerprint readers
+## Validity Sensor `138a:0090`, `138a:0097`, and `06cb:0088` libfprint driver
+#### A linux driver for 2016 ThinkPad's fingerprint readers, plus the Kensington VeriMark
+
+> **`06cb:0088` users:** this fork now also bundles the Kensington VeriMark driver. Build with `-Ddrivers=validity_0088` (or `-Ddrivers=vfs0090,validity_0088` for both). Source: `libfprint/drivers/validity-0088/`. Driver upstream repo: [Kensington_VeriMark_06cb-0088](https://github.com/visorcraft/Kensington_VeriMark_06cb-0088). Closes #21.
 
 [![See it in action!](https://img.youtube.com/vi/dYe8eKaoUSE/0.jpg)](https://www.youtube.com/watch?v=dYe8eKaoUSE)`
 
