@@ -164,6 +164,25 @@ foreach driver: drivers
         'drivers/synaptics/bmkt_message.c',
     ]
     endif
+    if driver == 'validity_0088'
+        drivers_sources += [
+            'drivers/validity-0088/validity.c',
+            'drivers/validity-0088/validity-capture-builder.c',
+            'drivers/validity-0088/validity-commands.c',
+            'drivers/validity-0088/validity-crypto.c',
+            'drivers/validity-0088/validity-handshake.c',
+            'drivers/validity-0088/validity-init-data.c',
+            'drivers/validity-0088/validity-init-clean-slate.c',
+            'drivers/validity-0088/validity-enroll-data.c',
+            'drivers/validity-0088/validity-pairing.c',
+            'drivers/validity-0088/validity-pretls-pair.c',
+            'drivers/validity-0088/validity-pubkeys.c',
+        ]
+        # The driver is maintained against libfprint >= 1.92. This fork is
+        # 1.90.x, so set a compat flag that enables shims for the few APIs
+        # added in 1.92+ (finger-status reporting, auto-initialize_features).
+        drivers_cflags += [ '-DVALIDITY_BACKPORT_LIBFPRINT' ]
+    endif
 endforeach
 
 if aeslib
